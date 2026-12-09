@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\ljankows\\OneDrive - Capgemini\\Documents\\Piano\\ITR\\src\\FileTransferGoblin\\FileTransferGoblin.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\ljankows\\OneDrive - Capgemini\\Documents\\Piano\\ITR\\src\\FileTransferGoblin\\FileTransferGoblin.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ljankows\\OneDrive - Capgemini\\Documents\\Piano\\ITR\\src\\FileTransferGoblin\\FileTransferGoblin.csproj",
+        "projectName": "FileTransferGoblin",
+        "projectPath": "C:\\Users\\ljankows\\OneDrive - Capgemini\\Documents\\Piano\\ITR\\src\\FileTransferGoblin\\FileTransferGoblin.csproj",
+        "packagesPath": "C:\\Users\\ljankows\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ljankows\\OneDrive - Capgemini\\Documents\\Piano\\ITR\\src\\FileTransferGoblin\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\ljankows\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "targetAlias": "net472",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net472": {
+          "targetAlias": "net472",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Users\\ljankows\\AppData\\Local\\Temp\\dotnet-sdk-session\\sdk\\8.0.428\\RuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "win7-x86": {
+          "#import": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\bin\Release\net472\FileTransferGoblin.exe.config
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\bin\Release\net472\FileTransferGoblin.exe
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\bin\Release\net472\FileTransferGoblin.pdb
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\FileTransferGoblin.csproj.AssemblyReference.cache
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\MainWindow.baml
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\MainWindow.g.cs
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\App.g.cs
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\FileTransferGoblin_MarkupCompile.cache
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\FileTransferGoblin.g.resources
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\FileTransferGoblin.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\FileTransferGoblin.AssemblyInfoInputs.cache
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\FileTransferGoblin.AssemblyInfo.cs
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\FileTransferGoblin.csproj.CoreCompileInputs.cache
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\FileTransferGoblin.exe
+C:\Users\ljankows\OneDrive - Capgemini\Documents\Piano\ITR\src\FileTransferGoblin\obj\Release\net472\FileTransferGoblin.pdb

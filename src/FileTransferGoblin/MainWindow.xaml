@@ -1,0 +1,334 @@
+<Window x:Class="FileTransferGoblin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="File Transfer Goblin"
+        Width="1180"
+        Height="800"
+        MinWidth="960"
+        MinHeight="700"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="#FFFDFD"
+        FontFamily="Segoe UI"
+        FontSize="15"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Closing="Window_Closing">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="44"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <SolidColorBrush x:Key="PlumBrush" Color="#74004B" />
+        <SolidColorBrush x:Key="PlumDarkBrush" Color="#5B003D" />
+        <SolidColorBrush x:Key="BorderBrush" Color="#9A9AA2" />
+        <LinearGradientBrush x:Key="SectionHeaderBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F3F3F6" Offset="0" />
+            <GradientStop Color="#DEDEE3" Offset="1" />
+        </LinearGradientBrush>
+
+        <Style TargetType="{x:Type GroupBox}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type GroupBox}">
+                        <Border BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Background="#FFFCFC">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="34" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Border Background="{StaticResource SectionHeaderBrush}"
+                                        CornerRadius="3,3,0,0"
+                                        Padding="14,3">
+                                    <ContentPresenter ContentSource="Header"
+                                                      VerticalAlignment="Center"
+                                                      TextElement.Foreground="{StaticResource PlumBrush}"
+                                                      TextElement.FontSize="19"
+                                                      TextElement.FontWeight="SemiBold" />
+                                </Border>
+                                <ContentPresenter Grid.Row="1" Margin="14,9,14,10" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type TextBox}">
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderBrush" Value="#8D8D95" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="MinHeight" Value="34" />
+        </Style>
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Padding" Value="16,5" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="BorderBrush" Value="#97979E" />
+            <Setter Property="Background" Value="#F1F1F3" />
+            <Setter Property="Foreground" Value="#171717" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style TargetType="{x:Type CheckBox}">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="4,0,10,0" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border x:Name="TitleBar"
+                Grid.Row="0"
+                Background="{StaticResource PlumBrush}"
+                MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid>
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Margin="20,0">
+                    <TextBlock Text="File Transfer Goblin"
+                               Foreground="White"
+                               FontSize="20"
+                               FontWeight="SemiBold" />
+                    <Border Width="1" Height="22" Background="#B8A0B1" Margin="20,0" />
+                    <TextBlock Text="Copy-only transfer assistant"
+                               Foreground="White"
+                               FontSize="15"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="—"
+                            Width="48"
+                            Height="44"
+                            Padding="0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            Foreground="White"
+                            FontSize="18"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="Minimize_Click" />
+                    <Button x:Name="MaximizeButton"
+                            Content="□"
+                            Width="48"
+                            Height="44"
+                            Padding="0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            Foreground="White"
+                            FontSize="17"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="Maximize_Click" />
+                    <Button Content="×"
+                            Width="48"
+                            Height="44"
+                            Padding="0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            Foreground="White"
+                            FontSize="24"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="Close_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20,16,20,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <GroupBox Grid.Row="0" Header="Request" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="155" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="175" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Ticket reference"
+                               VerticalAlignment="Center"
+                               Margin="2,0,8,0" />
+                    <TextBox x:Name="TicketTextBox"
+                             Grid.Column="1"
+                             AutomationProperties.Name="ServiceNow ticket reference"
+                             ToolTip="For example: INC1234567, SCTASK0001234 or RITM1234567" />
+                    <TextBlock Grid.Column="2"
+                               Text="Approval reference"
+                               VerticalAlignment="Center"
+                               Margin="24,0,8,0" />
+                    <TextBox x:Name="ApprovalTextBox"
+                             Grid.Column="3"
+                             AutomationProperties.Name="Approval reference"
+                             ToolTip="Optional. A reference is recorded but does not prove authorization." />
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Row="1" Header="Transfer paths" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Source" VerticalAlignment="Center" Margin="2,0,8,8" />
+                    <TextBox x:Name="SourceTextBox"
+                             Grid.Column="1"
+                             Margin="0,0,12,8"
+                             AutomationProperties.Name="Source folder path" />
+                    <Button x:Name="BrowseSourceButton"
+                            Grid.Column="2"
+                            Content="Browse..."
+                            Margin="0,0,0,8"
+                            Click="BrowseSource_Click" />
+                    <TextBlock Grid.Row="1"
+                               Text="Destination"
+                               VerticalAlignment="Center"
+                               Margin="2,0,8,0" />
+                    <TextBox x:Name="DestinationTextBox"
+                             Grid.Row="1"
+                             Grid.Column="1"
+                             Margin="0,0,12,0"
+                             AutomationProperties.Name="Destination folder path" />
+                    <Button x:Name="BrowseDestinationButton"
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Content="Browse..."
+                            Click="BrowseDestination_Click" />
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Row="2" Header="Options" Margin="0,0,0,12">
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox x:Name="IncludeEmptyFoldersCheckBox"
+                              Content="Include empty folders"
+                              IsChecked="True" />
+                    <CheckBox x:Name="PreserveTimestampsCheckBox"
+                              Content="Preserve timestamps"
+                              IsChecked="True" />
+                    <CheckBox x:Name="VerifyCheckBox"
+                              Content="Verify after copy (metadata)"
+                              IsChecked="True" />
+                    <CheckBox
+                              Content="Preserve source permissions (future)"
+                              IsEnabled="False"
+                              ToolTip="Permission preservation is intentionally not implemented in this version." />
+                    <Border
+                            BorderBrush="#9A9AA2"
+                            BorderThickness="1,0,0,0"
+                            Padding="12,0,2,0"
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="Skip existing  •  Copy only  •  No deletions"
+                                   VerticalAlignment="Center"
+                                   FontWeight="SemiBold"
+                                   FontSize="13" />
+                    </Border>
+                </WrapPanel>
+            </GroupBox>
+
+            <StackPanel Grid.Row="3"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="0,2,0,14">
+                <Button x:Name="DryRunButton"
+                        Content="Dry run"
+                        Width="220"
+                        Height="46"
+                        Margin="0,0,18,0"
+                        FontSize="17"
+                        Click="DryRun_Click" />
+                <Button x:Name="StartCopyButton"
+                        Content="Start copy"
+                        Width="240"
+                        Height="46"
+                        Margin="0,0,18,0"
+                        Background="{StaticResource PlumBrush}"
+                        BorderBrush="{StaticResource PlumDarkBrush}"
+                        Foreground="White"
+                        FontSize="17"
+                        FontWeight="SemiBold"
+                        Click="StartCopy_Click" />
+                <Button x:Name="CancelButton"
+                        Content="Cancel"
+                        Width="210"
+                        Height="46"
+                        FontSize="17"
+                        IsEnabled="False"
+                        Click="Cancel_Click" />
+            </StackPanel>
+
+            <GroupBox Grid.Row="4" Header="Transfer status" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ProgressBar x:Name="ProgressBar"
+                                 Height="20"
+                                 Minimum="0"
+                                 Maximum="100"
+                                 IsIndeterminate="False"
+                                 VerticalAlignment="Center"
+                                 Margin="2,0,18,0" />
+                    <TextBlock x:Name="StatusTextBlock"
+                               Grid.Column="1"
+                               Text="Ready for dry run"
+                               MinWidth="220"
+                               VerticalAlignment="Center"
+                               AutomationProperties.LiveSetting="Polite" />
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Row="5" Header="Activity log">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBox x:Name="ActivityLogTextBox"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="NoWrap"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             VerticalContentAlignment="Top"
+                             MinHeight="110"
+                             AutomationProperties.Name="Transfer activity log" />
+                    <StackPanel Grid.Row="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="0,10,0,0">
+                        <Button Content="Open log"
+                                Margin="0,0,12,0"
+                                Click="OpenLog_Click" />
+                        <Button Content="Copy work notes"
+                                Click="CopyWorkNotes_Click" />
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
